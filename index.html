@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NEO SKIN — Главная</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="./index.html">NEO SKIN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="./index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./tovari.html">Товары</a></li>
+                    <li class="nav-item"><a class="nav-link position-relative" href="./karzina.html">
+                        Карзина <span class="badge bg-danger cart-count-badge" style="display:none;">0</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="carouselExampleSlidesOnly" class="carousel slide position-relative" data-bs-ride="carousel">
+        <div class="welcome-info position-absolute w-100 text-center" style="z-index: 10; top: 30%;">
+            <h1 class="text-white fw-bold" style="font-size: 60px;">Дядя Толик по номеру: <br> +7 *** *** ***</h1>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFDsouCoNRklm0NgiIB5JIe4Kijphr1UsL4BDDlrCv0g&s=10" class="d-block w-100" alt="">
+            </div>
+            <div class="carousel-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB7Q-Fv7JUWN5aNLTAgvVC7J2AF7Xz6mvF-PSydojrNg&s=10" style="object-position: 10%;" class="d-block w-100" alt="">
+
+            </div>
+            <div class="carousel-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXhLqbewyxLAG63IoZi_JGU8MNvRYYu7Y25uuVl1vZcw&s=10" class="d-block w-100" alt="">
+            </div>
+        </div>
+    </div>
+
+    <!-- РАСПИСАНИЕ -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="mb-4 text-center">📅 Расписание мероприятий</h2>
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr><th>Дата</th><th>Время</th><th>Мероприятие</th><th>Место</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>15.08.2026</td><td>18:00</td><td>Мастер-класс «Как отрастить волосы за ночь»</td><td>Офис NEO SKIN</td><td><button class="btn btn-sm btn-primary">Записаться</button></td></tr>
+                        <tr><td>20.08.2026</td><td>19:30</td><td>Вебинар «Лысый — это модно»</td><td>Онлайн</td><td><button class="btn btn-sm btn-primary">Записаться</button></td></tr>
+                        <tr><td>25.08.2026</td><td>12:00</td><td>Консультация трихолога «Дядя Толик»</td><td>Клиника №5</td><td><button class="btn btn-sm btn-primary">Записаться</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОПУЛЯРНЫЕ ТОВАРЫ -->
+    <section class="py-5 bg-body-tertiary">
+        <div class="container">
+            <h2 class="mb-4 text-center">🔥 Популярные товары</h2>
+            <div id="popularGrid" class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3"></div>
+        </div>
+    </section>
+
+    <style>
+        #carouselExampleSlidesOnly img { height: 85vh; object-fit: cover; object-position: top; filter: brightness(0.6); }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        const popular = [
+            {id:1, name:"Сыворотка «В глаза не капать»", price:1290, category:"hair", img:"Golden Serum Bottle on Marble Surface.jpeg"},
+            {id:2, name:"Шампунь «Не мыться»", price:890, category:"hair", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/d1e189f8-6edc-4edc-94b4-b86bf7a9f568/1786689088.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2Njg5MDg4IiwicmVzb3VyY2VfY2hhdF9pZCI6IjQ0ZGVmN2QyLThiMjYtNDc0NC04NmUwLTcyNjMzOTlkMjFhZiJ9.8xpg_npfj3RTz3qg13UAejGDReOQhkE36Q2-fsA7BCg&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:6, name:"Лосьон «Сияние лысины»", price:780, category:"bald", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/56d35f44-23d8-4062-979b-a9fb4d6accd7/1786691417.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjkxNDE3IiwicmVzb3VyY2VfY2hhdF9pZCI6IjU4ZTFhNjJhLTM3ZDctNDhhNS05MWM0LTE2ZDY5MWViNDY0OSJ9.L2OoNarznoRNoAZPxA0wdtOhh9s6RzhI7u9LrO0wcBQ&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:4, name:"Гель «Полу-лысый стиль»", price:450, category:"half", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/t2i/dcdd87e3-5be0-4e27-b6f3-2a71daa1082b/1786690323067e.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjkwMzIzMDY3ZSIsInJlc291cmNlX2NoYXRfaWQiOiI0NGRlZjdkMi04YjI2LTQ3NDQtODZlMC03MjYzMzk5ZDIxYWYifQ.ObIWVvy-itPn987W7AQpLtvM3i4S-HhtN7hYbfp4jI0&x-oss-process=image/resize,m_mfit,w_450,h_450"}
+        ];
+
+        document.getElementById('popularGrid').innerHTML = popular.map(p => `
+            <div class="col">
+                <div class="card shadow-sm h-100">
+                    <span class="badge position-absolute top-0 start-0 m-2 ${catBadge(p.category)}">${catLabel(p.category)}</span>
+                    <img src="${p.img}" class="card-img-top" style="height:180px;object-fit:cover;">
+                    <div class="card-body d-flex flex-column">
+                        <p class="card-text">${p.name}</p>
+                        <p class="fw-bold mt-auto mb-2">${p.price} ₽</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="location.href='./tovari.html'">Подробнее</button>
+                            <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        updateCartBadge();
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+

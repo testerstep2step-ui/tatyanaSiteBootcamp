@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NEO SKIN — Карзина</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="./index.html">NEO SKIN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./tovari.html">Товары</a></li>
+                    <li class="nav-item"><a class="nav-link active position-relative" href="./karzina.html">
+                        Карзина <span class="badge bg-danger cart-count-badge" style="display:none;">0</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <h2 class="mb-0">🛒 Ваша карзина</h2>
+            <button class="btn btn-outline-danger btn-sm" id="clearCartBtn" style="display:none;">🗑️ Очистить корзину</button>
+        </div>
+
+        <div id="emptyCartMsg" class="alert alert-info text-center" style="display:none;">
+            Ваша карзина пуста. <a href="./tovari.html">Перейти к товарам</a>
+        </div>
+
+        <div class="row g-4" id="cartContent">
+            <div class="col-lg-8">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width:40px;">✓</th>
+                                <th style="width:70px;">Фото</th>
+                                <th>Название</th>
+                                <th>Цена</th>
+                                <th style="width:150px;">Количество</th>
+                                <th>Сумма</th>
+                                <th style="width:50px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartTable"></tbody>
+                        <tfoot class="fw-bold">
+                            <tr>
+                                <td colspan="5" class="text-end">Итого по выбранным:</td>
+                                <td id="totalSum" colspan="2">0 ₽</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Оформление заказа</h5>
+                        <div class="mb-2">
+                            <label class="form-label">Адрес доставки</label>
+                            <input type="text" class="form-control" placeholder="г. Москва, ул. Лысая, д. 1">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Карта ПВЗ</label>
+                            <select class="form-select">
+                                <option>ПВЗ №1 — ул. Волосатая, 5</option>
+                                <option>ПВЗ №2 — пр. Лысый, 12</option>
+                                <option>ПВЗ №3 — пер. Чёлка, 3</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">ФИО</label>
+                            <input type="text" class="form-control" placeholder="Иванов Иван Иванович">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Телефон</label>
+                            <input type="tel" class="form-control" placeholder="+7 *** *** ** **">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Номер карты</label>
+                            <input type="text" class="form-control" placeholder="0000 0000 0000 0000">
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label">Срок</label>
+                                <input type="text" class="form-control" placeholder="MM/YY">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">CVV</label>
+                                <input type="text" class="form-control" placeholder="***">
+                            </div>
+                        </div>
+                        <button id="payBtn" class="btn btn-success w-100 btn-lg">Оплатить 0 ₽</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        const table = document.getElementById('cartTable');
+        const totalEl = document.getElementById('totalSum');
+        const payBtn = document.getElementById('payBtn');
+        const emptyMsg = document.getElementById('emptyCartMsg');
+        const cartContent = document.getElementById('cartContent');
+        const clearBtn = document.getElementById('clearCartBtn');
+
+        function renderCart() {
+            const items = getCart();
+            updateCartBadge();
+
+            if (items.length === 0) {
+                emptyMsg.style.display = 'block';
+                cartContent.style.display = 'none';
+                clearBtn.style.display = 'none';
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            cartContent.style.display = 'flex';
+            clearBtn.style.display = 'inline-block';
+
+            table.innerHTML = items.map((item, i) => `
+                <tr>
+                    <td><input type="checkbox" class="form-check-input check-item" data-i="${i}" ${item.checked?'checked':''}></td>
+                    <td><img src="${item.img}" class="img-thumbnail" style="width:60px;height:60px;object-fit:cover;"></td>
+                    <td>${item.name}</td>
+                    <td>${item.price} ₽</td>
+                    <td>
+                        <div class="input-group input-group-sm">
+                            <button class="btn btn-outline-secondary btn-minus" data-i="${i}">−</button>
+                            <input type="number" class="form-control text-center qty-input" data-i="${i}" value="${item.qty}" min="1">
+                            <button class="btn btn-outline-secondary btn-plus" data-i="${i}">+</button>
+                        </div>
+                    </td>
+                    <td>${item.price * item.qty} ₽</td>
+                    <td><button class="btn btn-sm btn-outline-danger btn-remove" data-i="${i}" title="Удалить">🗑️</button></td>
+                </tr>
+            `).join('');
+
+            const total = items.filter(i => i.checked).reduce((s,i) => s + i.price * i.qty, 0);
+            totalEl.textContent = total + ' ₽';
+            payBtn.textContent = 'Оплатить ' + total + ' ₽';
+        }
+
+        table.addEventListener('click', e => {
+            const i = e.target.dataset.i;
+            if (i === undefined) return;
+            const items = getCart();
+            if (e.target.classList.contains('btn-plus')) items[i].qty++;
+            if (e.target.classList.contains('btn-minus') && items[i].qty > 1) items[i].qty--;
+            if (e.target.classList.contains('btn-remove')) {
+                if (confirm(`Удалить "${items[i].name}" из карзины?`)) {
+                    items.splice(i, 1);
+                    saveCart(items);
+                }
+            }
+            saveCart(items);
+            renderCart();
+        });
+
+        table.addEventListener('input', e => {
+            const i = e.target.dataset.i;
+            if (i === undefined) return;
+            if (e.target.classList.contains('qty-input')) {
+                const items = getCart();
+                items[i].qty = Math.max(1, +e.target.value || 1);
+                saveCart(items);
+                renderCart();
+            }
+        });
+
+        table.addEventListener('change', e => {
+            const i = e.target.dataset.i;
+            if (e.target.classList.contains('check-item')) {
+                const items = getCart();
+                items[i].checked = e.target.checked;
+                saveCart(items);
+                renderCart();
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            if (confirm('Очистить всю карзину?')) {
+                saveCart([]);
+                renderCart();
+            }
+        });
+
+        payBtn.addEventListener('click', () => {
+            const items = getCart().filter(i => i.checked);
+            if (items.length === 0) { alert('Выберите хотя бы один товар галочкой ✓'); return; }
+            alert('Заказ оформлен! Дядя Толик уже пакует 📦');
+            saveCart([]);
+            renderCart();
+        });
+
+        renderCart();
+    </script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NEO SKIN — Товары</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="./index.html">NEO SKIN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./tovari.html">Товары</a></li>
+                    <li class="nav-item"><a class="nav-link position-relative" href="./karzina.html">
+                        Карзина <span class="badge bg-danger cart-count-badge" style="display:none;">0</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <h2 class="mb-4">🛍️ Каталог товаров</h2>
+
+        <!-- Вкладки категорий -->
+        <ul class="nav nav-pills mb-3 flex-wrap" id="categoryTabs">
+            <li class="nav-item"><button class="nav-link active" data-cat="all">Все товары</button></li>
+            <li class="nav-item"><button class="nav-link" data-cat="hair">👨 Для пока что волосатых</button></li>
+            <li class="nav-item"><button class="nav-link" data-cat="half">🧑‍🦲 Для полу-лысых</button></li>
+            <li class="nav-item"><button class="nav-link" data-cat="bald">👨‍🦲 Для лысых</button></li>
+        </ul>
+
+        <div class="row mb-3 g-2">
+            <div class="col-md-5">
+                <input type="text" id="searchInput" class="form-control" placeholder="🔍 Поиск по названию...">
+            </div>
+            <div class="col-md-4">
+                <select id="sortSelect" class="form-select">
+                    <option value="default">Сортировка</option>
+                    <option value="price-asc">Цена: по возрастанию</option>
+                    <option value="price-desc">Цена: по убыванию</option>
+                    <option value="name-asc">Название: А-Я</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-outline-secondary w-100" id="resetBtn">Сбросить</button>
+            </div>
+        </div>
+
+        <div id="productsGrid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3"></div>
+
+        <nav class="mt-4"><ul id="pagination" class="pagination justify-content-center"></ul></nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        const products = [
+            {id:1, name:"Сыворотка «В глаза не капать»", price:1290, category:"hair", img:"Golden Serum Bottle on Marble Surface.jpeg"},
+            {id:2, name:"Шампунь «Не мыться»", price:890, category:"hair", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/d1e189f8-6edc-4edc-94b4-b86bf7a9f568/1786689088.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2Njg5MDg4IiwicmVzb3VyY2VfY2hhdF9pZCI6IjQ0ZGVmN2QyLThiMjYtNDc0NC04NmUwLTcyNjMzOTlkMjFhZiJ9.8xpg_npfj3RTz3qg13UAejGDReOQhkE36Q2-fsA7BCg&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:3, name:"Добавка «Травы для волос»", price:650, category:"hair", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/8fbda648-e2ea-464d-87b2-b3e9cde7123c/1786689242.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2Njg5MjQyIiwicmVzb3VyY2VfY2hhdF9pZCI6IjQ0ZGVmN2QyLThiMjYtNDc0NC04NmUwLTcyNjMzOTlkMjFhZiJ9.TEPW6gScS58buOSp8HhmEZoW2lIBTq2UklS5uCAF7Qg&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:10, name:"Сыворотка «Рост-минус»", price:560, category:"hair", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/3d347ee3-03cb-4123-959e-d21ee667cb36/1786688312.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2Njg4MzEyIiwicmVzb3VyY2VfY2hhdF9pZCI6ImQxZTQ0ZmIzLTI2OTYtNDUyZC04MjVkLTZkYWU0YTczNWNmNyJ9.u2Yb66Z40JmGY8Xda5HVmDcE9f6XyBaplMX18XNUGXg&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:12, name:"Пена «Объём-обман»", price:720, category:"hair", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/t2i/a33a1110-75a2-4b18-bc28-0816f94cf602/17866900290be1.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjkwMDI5MGJlMSIsInJlc291cmNlX2NoYXRfaWQiOiI0NGRlZjdkMi04YjI2LTQ3NDQtODZlMC03MjYzMzk5ZDIxYWYifQ.GoELqzZjHFAs-kV9SiMEuQAa4i9AnkZBpgVGB7pDKyg&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+
+            {id:4, name:"Гель «Полу-лысый стиль»", price:450, category:"half", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/t2i/dcdd87e3-5be0-4e27-b6f3-2a71daa1082b/1786690323067e.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjkwMzIzMDY3ZSIsInJlc291cmNlX2NoYXRfaWQiOiI0NGRlZjdkMi04YjI2LTQ3NDQtODZlMC03MjYzMzk5ZDIxYWYifQ.ObIWVvy-itPn987W7AQpLtvM3i4S-HhtN7hYbfp4jI0&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:5, name:"Крем «Зачем мне волосы»", price:520, category:"half", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_edit/281ddd0d-0c74-46d4-8ae4-353d58d79807/1786690640.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjkwNjQwIiwicmVzb3VyY2VfY2hhdF9pZCI6IjgwNjY4OGI0LTI0ZGUtNDM3Ny1iZTlhLTE0OTBlYWMxYjBjMiJ9.0ABkZZUTZBjv-sH6bvUk1kSkVK7y7yA68MBxqQGYq8k&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:9, name:"Спрей «Сухой блеск»", price:340, category:"half", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/3d347ee3-03cb-4123-959e-d21ee667cb36/1786688307.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2Njg4MzA3IiwicmVzb3VyY2VfY2hhdF9pZCI6ImQxZTQ0ZmIzLTI2OTYtNDUyZC04MjVkLTZkYWU0YTczNWNmNyJ9.XOuNKTlEI75usp8VyVJQoVgBe5sAKgU36TKrX2MCG2U&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+
+            {id:6, name:"Лосьон «Сияние лысины»", price:780, category:"bald", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/56d35f44-23d8-4062-979b-a9fb4d6accd7/1786691417.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjkxNDE3IiwicmVzb3VyY2VfY2hhdF9pZCI6IjU4ZTFhNjJhLTM3ZDctNDhhNS05MWM0LTE2ZDY5MWViNDY0OSJ9.L2OoNarznoRNoAZPxA0wdtOhh9s6RzhI7u9LrO0wcBQ&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:7, name:"Бальзам «Прощай, шевелюра»", price:990, category:"bald", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_edit/db1562ce-7b7d-4313-ac62-3213cc57a1b4/1786622057.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjIyMDU3IiwicmVzb3VyY2VfY2hhdF9pZCI6ImQxZTQ0ZmIzLTI2OTYtNDUyZC04MjVkLTZkYWU0YTczNWNmNyJ9._xJUc1IFPxjjyzKVAnDyPzZKTfFaJIBoQcbjhLstRAw&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:8, name:"Маска «Анти-волос»", price:1150, category:"bald", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/3507906f-215e-4df3-81cd-cfe75ee936bd/1786690791.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjkwNzkxIiwicmVzb3VyY2VfY2hhdF9pZCI6IjgwNjY4OGI0LTI0ZGUtNDM3Ny1iZTlhLTE0OTBlYWMxYjBjMiJ9.7UumsftRfJ4rJiFoa8ecWxf2myYhJvJavMiUI-746bI&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+            {id:11, name:"Сыворотка «Лысая уверенность»", price:1490, category:"bald", img:"https://cdn.qwenlm.ai/output/1293ad0a-8c36-4b89-9727-33a53e0a088a/image_gen/5d3c4738-30a8-4713-a143-a87aac04c3be/1786690885.png?key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXNvdXJjZV91c2VyX2lkIjoiMTI5M2FkMGEtOGMzNi00Yjg5LTk3MjctMzNhNTNlMGEwODhhIiwicmVzb3VyY2VfaWQiOiIxNzg2NjkwODg1IiwicmVzb3VyY2VfY2hhdF9pZCI6IjgwNjY4OGI0LTI0ZGUtNDM3Ny1iZTlhLTE0OTBlYWMxYjBjMiJ9.smVmXns5gCo7TFUd04SsrxArBtoLbbCKbjmBs7qqXOc&x-oss-process=image/resize,m_mfit,w_450,h_450"},
+        ];
+
+        const perPage = 8;
+        let currentPage = 1;
+        let currentCat = 'all';
+        let filtered = [...products];
+
+        const grid = document.getElementById('productsGrid');
+        const pagination = document.getElementById('pagination');
+
+        function render() {
+            const start = (currentPage - 1) * perPage;
+            const pageItems = filtered.slice(start, start + perPage);
+            grid.innerHTML = pageItems.map(p => `
+                <div class="col">
+                    <div class="card shadow-sm h-100 position-relative">
+                        <span class="badge position-absolute top-0 start-0 m-2 ${catBadge(p.category)}">${catLabel(p.category)}</span>
+                        <img src="${p.img}" class="card-img-top" style="height:200px;object-fit:cover;">
+                        <div class="card-body d-flex flex-column">
+                            <p class="card-text">${p.name}</p>
+                            <p class="fw-bold mt-auto mb-2">${p.price} ₽</p>
+                            <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('') || '<p class="text-center w-100">Ничего не найдено</p>';
+
+            const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+            pagination.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                pagination.innerHTML += `<li class="page-item ${i===currentPage?'active':''}"><a class="page-link" href="#" data-page="${i}">${i}</a></li>`;
+            }
+        }
+
+        function applyFilters() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const sort = document.getElementById('sortSelect').value;
+
+            filtered = products.filter(p =>
+                p.name.toLowerCase().includes(q) &&
+                (currentCat === 'all' || p.category === currentCat)
+            );
+
+            if (sort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+            else if (sort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+            else if (sort === 'name-asc') filtered.sort((a,b) => a.name.localeCompare(b.name));
+
+            currentPage = 1;
+            render();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('sortSelect').addEventListener('change', applyFilters);
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'default';
+            currentCat = 'all';
+            document.querySelectorAll('#categoryTabs .nav-link').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+            applyFilters();
+        });
+
+        document.querySelectorAll('#categoryTabs .nav-link').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#categoryTabs .nav-link').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCat = btn.dataset.cat;
+                applyFilters();
+            });
+        });
+
+        pagination.addEventListener('click', e => {
+            if (e.target.dataset.page) { currentPage = +e.target.dataset.page; render(); }
+        });
+
+        applyFilters();
+        updateCartBadge();
+    </script>
+</body>
+</html>
